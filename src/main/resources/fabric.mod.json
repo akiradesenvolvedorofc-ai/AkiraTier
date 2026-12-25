@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "akiratier",
+  "version": "1.0.0",
+  "name": "Akira Tier",
+  "description": "Tag de tier com menu. Feito por Akira_yr",
+  "authors": [
+    "Akira_yr"
+  ],
+  "icon": "assets/akiratier/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "akira.tier.AkiraTier"
+    ]
+  },
+  "mixins": [
+    "akiratier.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*"
+  }
+}

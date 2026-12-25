@@ -1,0 +1,94 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "akiratier:font/cart.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue700"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/diamond_sword.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue701"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/diamond_axe.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue702"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/lava_bucket.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue703"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/splash_potion.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue704"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/netherite_helmet.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue705"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/ender_pearl.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue706"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/end_crystal.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue707"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/mace.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue708"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/bow.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue709"
+      ]
+    }
+  ]
+}

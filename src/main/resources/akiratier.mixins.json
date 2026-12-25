@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "akira.tier.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PlayerNameMixin",
+    "SelfNameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
