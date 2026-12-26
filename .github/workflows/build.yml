@@ -25,3 +25,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -f jar && git diff --cached --quiet || (git commit -m "Jar compilado" && git push)
+      - name: Testar o servidor de tiers
+        run: |
+          U=https://akiratier.desantosinouea.workers.dev
+          K=$(openssl rand -hex 32); N=ci_$RANDOM
+          curl -sS $U; echo
+          curl -sS -X POST $U/set -d "{\"name\":\"$N\",\"key\":\"$K\",\"l\":8,\"r\":108}"; echo
+          curl -sS -X POST $U/get -d "{\"names\":[\"$N\"]}"; echo
+          curl -sS -X POST $U/set -d "{\"name\":\"$N\",\"key\":\"$K\",\"l\":-1,\"r\":-1}"; echo
