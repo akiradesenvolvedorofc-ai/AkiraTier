@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_sword.png",
+      "file": "akiratier:font/sword.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/diamond_axe.png",
+      "file": "akiratier:font/axe.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/lava_bucket.png",
+      "file": "akiratier:font/uhc.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -38,7 +38,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/splash_potion.png",
+      "file": "akiratier:font/pot.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -47,7 +47,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/netherite_helmet.png",
+      "file": "akiratier:font/nethop.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -56,7 +56,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/ender_pearl.png",
+      "file": "akiratier:font/smp.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -65,7 +65,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/end_crystal.png",
+      "file": "akiratier:font/crystal.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -74,7 +74,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/mace.png",
+      "file": "akiratier:font/mace.png",
       "height": 9,
       "ascent": 8,
       "chars": [
@@ -83,7 +83,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/bow.png",
+      "file": "akiratier:font/bow.png",
       "height": 9,
       "ascent": 8,
       "chars": [

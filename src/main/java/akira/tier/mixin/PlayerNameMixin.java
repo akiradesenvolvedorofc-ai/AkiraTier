@@ -14,7 +14,7 @@ public class PlayerNameMixin {
     @Inject(method = "getDisplayName", at = @At("RETURN"), cancellable = true)
     private void akira$tag(CallbackInfoReturnable<Component> cir) {
         if ((Object) this == Minecraft.getInstance().player) {
-            cir.setReturnValue(Tag.wrap(cir.getReturnValue()));
+            cir.setReturnValue(Tag.own(cir.getReturnValue()));
         }
     }
 }

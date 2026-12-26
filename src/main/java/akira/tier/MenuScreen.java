@@ -1,41 +1,99 @@
 package akira.tier;
 
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class MenuScreen extends Screen {
-    private static final String[] SIDES = {"Esquerda", "Direita", "Os dois"};
+    private static final int W = 300, H = 204;
+    private long opened = 0;
+    private int left, top;
 
     public MenuScreen() {
-        super(Component.literal("Akira Tier - feito por Akira_yr"));
+        super(Component.literal("AKIRA TIER"));
     }
 
     @Override
     protected void init() {
-        option(0, () -> "Modo: " + Tag.MODES[Config.mode], () -> Config.mode = (Config.mode + 1) % Tag.MODES.length);
-        option(1, () -> "Tier: " + Tag.TIERS[Config.tier], () -> Config.tier = (Config.tier + 1) % Tag.TIERS.length);
-        option(2, () -> "Lado: " + SIDES[Config.side], () -> Config.side = (Config.side + 1) % 3);
-        option(3, () -> "Tag: " + (Config.on ? "ligada" : "desligada"), () -> Config.on = !Config.on);
-        option(4, () -> "Fechar", this::onClose);
+        if (opened == 0) opened = System.currentTimeMillis();
+        left = (width - W) / 2;
+        top = (height - H) / 2;
+        for (int side = 0; side < 2; side++) card(side, left + 10 + side * 144);
+        add(left + W / 2 - 40, top + H - 22, 80, 16, () -> "Fechar", () -> false, this::onClose);
     }
 
-    private void option(int row, Supplier<String> label, Runnable action) {
-        addRenderableWidget(Button.builder(Component.literal(label.get()), b -> {
-            action.run();
-            Config.save();
-            b.setMessage(Component.literal(label.get()));
-        }).bounds(width / 2 - 100, height / 4 + row * 24, 200, 20).build());
+    private void card(int side, int x) {
+        String title = side == 0 ? "Esquerda" : "Direita";
+        add(x + 4, top + 40, 128, 16, () -> title + ": " + (Config.on[side] ? "ON" : "OFF"),
+                () -> Config.on[side], () -> Config.on[side] = !Config.on[side]);
+        for (int i = 0; i < Tag.MODES.length; i++) {
+            int m = i;
+            FancyButton b = new FancyButton(x + 4 + (i % 5) * 26, top + 60 + (i / 5) * 24, 24, 21,
+                    () -> Tag.icon(m), () -> Config.mode[side] == m, () -> {
+                        Config.mode[side] = m;
+                        Config.on[side] = true;
+                    });
+            b.setTooltip(Tooltip.create(Component.literal(Tag.MODES[m])));
+            addRenderableWidget(b);
+        }
+        for (int i = 0; i < Tag.TIERS.length; i++) {
+            int t = i;
+            addRenderableWidget(new FancyButton(x + 4 + (i % 5) * 26, top + 122 + (i / 5) * 18, 24, 15,
+                    () -> Component.literal(Tag.TIERS[t]).withColor(Tag.COLORS[t]), () -> Config.tier[side] == t, () -> {
+                        Config.tier[side] = t;
+                        Config.on[side] = true;
+                    }));
+        }
+    }
+
+    private void add(int x, int y, int w, int h, Supplier<String> text, BooleanSupplier selected, Runnable action) {
+        addRenderableWidget(new FancyButton(x, y, w, h, () -> Component.literal(text.get()), selected, action));
+    }
+
+    private float progress() {
+        float t = Math.min(1f, (System.currentTimeMillis() - opened) / 320f);
+        return 1 - (1 - t) * (1 - t) * (1 - t);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        g.fill(0, 0, width, height, (int) (progress() * 170) << 24);
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.render(g, mouseX, mouseY, delta);
-        g.drawCenteredString(font, title, width / 2, height / 4 - 36, 0xFFFFFFFF);
-        if (minecraft.player != null) {
-            g.drawCenteredString(font, Tag.wrap(minecraft.player.getName()), width / 2, height / 4 - 18, 0xFFFFFFFF);
+        int slide = Math.round((1 - progress()) * 40);
+        g.pose().pushMatrix();
+        g.pose().translate(0, slide);
+
+        g.fill(left - 3, top - 3, left + W + 3, top + H + 3, 0x55FF2440);
+        g.fillGradient(left, top, left + W, top + H, 0xF5121117, 0xF50A090D);
+        long now = System.currentTimeMillis();
+        for (int x = 0; x < W; x += 4) {
+            float wave = (float) (Math.sin(now / 350.0 + x / 30.0) + 1) / 2;
+            g.fill(left + x, top, left + x + 4, top + 2, FancyButton.mix(0xFF5A0A14, 0xFFFF3B55, wave));
         }
+        g.drawCenteredString(font, Component.literal("AKIRA TIER").withColor(0xFF4A60), width / 2, top + 7, 0xFFFFFFFF);
+        g.drawString(font, Component.literal("Akira_yr").withColor(0x55505F), left + 6, top + 7, 0xFFFFFFFF);
+        if (minecraft.player != null) {
+            g.fill(left + 10, top + 19, left + W - 10, top + 33, 0x66000000);
+            g.drawCenteredString(font, Tag.own(minecraft.player.getName()), width / 2, top + 22, 0xFFFFFFFF);
+        }
+        for (int side = 0; side < 2; side++) {
+            int x = left + 10 + side * 144;
+            g.fill(x, top + 38, x + 136, top + 160, 0x18FFFFFF);
+            String name = Config.on[side] ? Tag.MODES[Config.mode[side]] + " " + Tag.TIERS[Config.tier[side]] : "desligado";
+            g.drawCenteredString(font, Component.literal(name).withColor(0xC9C5D3), x + 68, top + 165, 0xFFFFFFFF);
+        }
+        super.render(g, mouseX, mouseY, delta);
+        g.pose().popMatrix();
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 }
