@@ -12,20 +12,28 @@ public class Tag {
         return Component.literal(String.valueOf((char) (0xE700 + mode))).withColor(0xFFFFFF);
     }
 
-    private static MutableComponent tier(int side) {
-        return Component.literal(TIERS[Config.tier[side]]).withColor(COLORS[Config.tier[side]]);
+    private static MutableComponent tier(int code) {
+        return Component.literal(TIERS[code % 10]).withColor(COLORS[code % 10]);
     }
 
     private static MutableComponent bar() {
         return Component.literal(" | ").withColor(0xAAAAAA);
     }
 
-    public static Component own(Component name) {
-        if (!Config.on[0] && !Config.on[1]) return name;
+    private static boolean valid(int code) {
+        return code >= 0 && code < MODES.length * TIERS.length;
+    }
+
+    public static Component wrap(Component name, int left, int right) {
+        if (!valid(left) && !valid(right)) return name;
         MutableComponent out = Component.empty();
-        if (Config.on[0]) out.append(icon(Config.mode[0])).append(" ").append(tier(0)).append(bar());
+        if (valid(left)) out.append(icon(left / 10)).append(" ").append(tier(left)).append(bar());
         out.append(name);
-        if (Config.on[1]) out.append(bar()).append(tier(1)).append(" ").append(icon(Config.mode[1]));
+        if (valid(right)) out.append(bar()).append(tier(right)).append(" ").append(icon(right / 10));
         return out;
+    }
+
+    public static Component own(Component name) {
+        return wrap(name, Config.code(0), Config.code(1));
     }
 }

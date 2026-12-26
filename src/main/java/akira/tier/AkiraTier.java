@@ -14,6 +14,7 @@ public class AkiraTier implements ClientModInitializer {
                 new KeyMapping("key.akiratier.menu", GLFW.GLFW_KEY_K, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (menu.consumeClick()) mc.setScreen(new MenuScreen());
+            Net.tick(mc);
         });
     }
 }

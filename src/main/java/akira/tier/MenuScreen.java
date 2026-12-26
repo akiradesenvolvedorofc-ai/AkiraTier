@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class MenuScreen extends Screen {
-    private static final int W = 300, H = 204;
+    private static final int W = 300, H = 214;
     private long opened = 0;
     private int left, top;
 
@@ -22,7 +22,10 @@ public class MenuScreen extends Screen {
         left = (width - W) / 2;
         top = (height - H) / 2;
         for (int side = 0; side < 2; side++) card(side, left + 10 + side * 144);
-        add(left + W / 2 - 40, top + H - 22, 80, 16, () -> "Fechar", () -> false, this::onClose);
+        int y = top + H - 22;
+        add(left + 10, y, 112, 16, () -> "Compartilhar: " + (Config.share ? "ON" : "OFF"), () -> Config.share, () -> Config.share = !Config.share);
+        add(left + 126, y, 100, 16, () -> "Ver outros: " + (Config.others ? "ON" : "OFF"), () -> Config.others, () -> Config.others = !Config.others);
+        add(left + 230, y, 60, 16, () -> "Fechar", () -> false, this::onClose);
     }
 
     private void card(int side, int x) {
@@ -88,6 +91,7 @@ public class MenuScreen extends Screen {
             String name = Config.on[side] ? Tag.MODES[Config.mode[side]] + " " + Tag.TIERS[Config.tier[side]] : "desligado";
             g.drawCenteredString(font, Component.literal(name).withColor(0xC9C5D3), x + 68, top + 165, 0xFFFFFFFF);
         }
+        g.drawCenteredString(font, Component.literal(Net.status).withColor(0x8A8496), width / 2, top + 177, 0xFFFFFFFF);
         super.render(g, mouseX, mouseY, delta);
         g.pose().popMatrix();
     }
