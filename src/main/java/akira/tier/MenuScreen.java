@@ -31,7 +31,7 @@ public class MenuScreen extends Screen {
                 () -> Config.on[side], () -> Config.on[side] = !Config.on[side]);
         for (int i = 0; i < Tag.MODES.length; i++) {
             int m = i;
-            FancyButton b = new FancyButton(x + 4 + (i % 5) * 26, top + 60 + (i / 5) * 24, 24, 21,
+            FancyButton b = new FancyButton(x + 3 + (i % 6) * 22, top + 60 + (i / 6) * 24, 20, 21,
                     () -> Tag.icon(m), () -> Config.mode[side] == m, () -> {
                         Config.mode[side] = m;
                         Config.on[side] = true;

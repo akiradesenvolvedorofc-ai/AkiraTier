@@ -4,7 +4,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 public class Tag {
-    public static final String[] MODES = {"Cart", "Sword", "Axe", "UHC", "Pot", "NethOP", "SMP", "Crystal", "Mace", "Bow"};
+    public static final String[] MODES = {"Cart", "Sword", "Axe", "UHC", "Pot", "NethOP", "SMP", "Crystal", "Mace", "Bow", "Spear"};
     public static final String[] TIERS = {"HT1", "LT1", "HT2", "LT2", "HT3", "LT3", "HT4", "LT4", "HT5", "LT5"};
     public static final int[] COLORS = {0xE8BA3A, 0xD5B355, 0xC4D3E7, 0xA0A7B2, 0xF89F5A, 0xC67B42, 0x81749A, 0x655B79, 0x8F82A8, 0x655B79};
 

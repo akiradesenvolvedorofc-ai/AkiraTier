@@ -89,6 +89,15 @@
       "chars": [
         "\ue709"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "akiratier:font/spear.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        "\ue70a"
+      ]
     }
   ]
 }
