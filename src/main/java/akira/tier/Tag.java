@@ -2,6 +2,7 @@ package akira.tier;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import java.util.List;
 
 public class Tag {
     public static final String[] MODES = {"Cart", "Sword", "Axe", "UHC", "Pot", "NethOP", "SMP", "Crystal", "Mace", "Bow", "Spear"};
@@ -12,28 +13,34 @@ public class Tag {
         return Component.literal(String.valueOf((char) (0xE700 + mode))).withColor(0xFFFFFF);
     }
 
-    private static MutableComponent tier(int code) {
-        return Component.literal(TIERS[code % 10]).withColor(COLORS[code % 10]);
+    public static MutableComponent one(int code) {
+        return Component.empty().append(icon(code / 10)).append(" ")
+                .append(Component.literal(TIERS[code % 10]).withColor(COLORS[code % 10]));
     }
 
-    private static MutableComponent bar() {
-        return Component.literal(" | ").withColor(0xAAAAAA);
-    }
-
-    private static boolean valid(int code) {
-        return code >= 0 && code < MODES.length * TIERS.length;
-    }
-
-    public static Component wrap(Component name, int left, int right) {
-        if (!valid(left) && !valid(right)) return name;
+    public static MutableComponent group(List<Integer> codes) {
         MutableComponent out = Component.empty();
-        if (valid(left)) out.append(icon(left / 10)).append(" ").append(tier(left)).append(bar());
+        boolean first = true;
+        for (int code : codes) {
+            if (code < 0 || code >= MODES.length * TIERS.length) continue;
+            if (!first) out.append(" ");
+            out.append(one(code));
+            first = false;
+        }
+        return out;
+    }
+
+    public static Component wrap(Component name, List<Integer> left, List<Integer> right) {
+        if (left.isEmpty() && right.isEmpty()) return name;
+        MutableComponent bar = Component.literal(" | ").withColor(0xAAAAAA);
+        MutableComponent out = Component.empty();
+        if (!left.isEmpty()) out.append(group(left)).append(bar);
         out.append(name);
-        if (valid(right)) out.append(bar()).append(tier(right)).append(" ").append(icon(right / 10));
+        if (!right.isEmpty()) out.append(bar).append(group(right));
         return out;
     }
 
     public static Component own(Component name) {
-        return wrap(name, Config.code(0), Config.code(1));
+        return wrap(name, Config.sides[0], Config.sides[1]);
     }
 }

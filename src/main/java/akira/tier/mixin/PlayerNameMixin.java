@@ -20,8 +20,8 @@ public class PlayerNameMixin {
         if (player == Minecraft.getInstance().player) {
             cir.setReturnValue(Tag.own(cir.getReturnValue()));
         } else if (Config.others) {
-            int[] tag = Net.get(player.getGameProfile().name());
-            if (tag != null) cir.setReturnValue(Tag.wrap(cir.getReturnValue(), tag[0], tag[1]));
+            var tag = Net.get(player.getGameProfile().name());
+            if (tag != null) cir.setReturnValue(Tag.wrap(cir.getReturnValue(), tag.get(0), tag.get(1)));
         }
     }
 }

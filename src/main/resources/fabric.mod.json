@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "akiratier",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "Akira Tier",
   "description": "Tag de tier com menu. Feito por Akira_yr",
   "authors": [
@@ -18,7 +18,7 @@
     "akiratier.mixins.json"
   ],
   "depends": {
-    "minecraft": "1.21.11",
+    "minecraft": "${mc}",
     "fabricloader": ">=0.18.0",
     "fabric-api": "*"
   }
